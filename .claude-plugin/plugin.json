@@ -1,0 +1,47 @@
+{
+  "name": "agent-watch",
+  "version": "0.1.0",
+  "description": "A resizable pane that shows your subagents: status, content, tokens and estimated cost across Anthropic, OpenRouter and opencode, with budget alerts and colour schemes.",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "network": {
+    "hosts": [
+      "openrouter.ai"
+    ]
+  },
+  "userConfig": {
+    "dailyBudgetUsd": {
+      "type": "number",
+      "title": "Daily budget (USD)",
+      "description": "Estimated spend per day, all sessions and opencode together. Alerts fire at the alert percent.",
+      "default": 10
+    },
+    "alertPercent": {
+      "type": "number",
+      "title": "Alert at percent",
+      "description": "Alert when the day's spend, or a subagent's context window, reaches this percent.",
+      "default": 80
+    },
+    "scheme": {
+      "type": "string",
+      "title": "Default colour scheme",
+      "description": "The scheme a new session starts with. /agent-watch scheme <name> changes it.",
+      "options": [
+        "neon",
+        "amber",
+        "matrix",
+        "frost",
+        "paper",
+        "contrast"
+      ],
+      "default": "neon"
+    },
+    "openrouterKey": {
+      "type": "string",
+      "title": "OpenRouter API key (optional)",
+      "description": "Only used to read your remaining OpenRouter credit. Prices need no key.",
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}

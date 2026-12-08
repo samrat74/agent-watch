@@ -1,0 +1,13 @@
+{
+  "name": "agent-watch",
+  "description": "Agent Watch: a Claude Code pane for subagents, tokens and estimated cost.",
+  "owner": {
+    "name": "samrat74"
+  },
+  "plugins": [
+    {
+      "name": "agent-watch",
+      "source": "./"
+    }
+  ]
+}
